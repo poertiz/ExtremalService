@@ -96,6 +96,9 @@ label.f{display:block;margin:0 0 12px;font-weight:700;font-size:13px;color:var(-
 .prefill-txt span{display:block;font-size:12px;font-weight:500;color:var(--mu);margin-top:2px}
 .prefill-arr{flex:0 0 auto;font-size:18px;font-weight:800;color:var(--y);opacity:.85}
 .prefill-badge{display:inline-block;vertical-align:middle;margin-left:6px;background:var(--y);color:#1a0f00;font-size:10.5px;font-weight:800;padding:1.5px 7px;border-radius:999px}
+.hold-note{position:relative;margin:8px 2px 12px;padding:9px 12px 9px 14px;border-radius:14px;border:1px solid rgba(255,210,26,.42);background:linear-gradient(135deg,rgba(255,210,26,.12),rgba(255,122,26,.06));color:var(--tx);font-size:11.5px;line-height:1.38}
+.hold-note::before{content:"↗";position:absolute;top:-11px;right:14px;padding:1px 7px;border-radius:999px;background:var(--y);color:#1a0f00;font-size:10.5px;font-weight:800;line-height:1.25;box-shadow:0 4px 12px rgba(255,160,26,.35)}
+.hold-note b{color:var(--y);font-weight:800}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -139,9 +142,9 @@ function bar(){var s="";for(var i=1;i<=3;i++)s+='<i class="'+(i<=st.step?"on":""
 function head(back){return'<div class="top">'+(back?'<button class="chip" data-a="back">‹ Назад</button>':'<span></span>')+'<button class="chip" data-a="my">Мои записи'+(load().length?"<b>"+load().length+"</b>":"")+"</button></div>"+(back?"":'<img class="logo" src="'+LOGO+'" alt="Экстремал, Новосибирск">')}
 function hasProf(){var p=loadProf();return!!(p.name||p.tel||p.pass||p.addr)}
 function v1(){var h=head(0)+'<div class="hero"><small>'+"СЕРВИС И ПРОКАТ</small><h1>Заточка, настройка и прокат</h1><p>Выберите услуги, затем дату и время. Мастер подтвердит запись по телефону.</p></div>"+bar();
- var g="";S.forEach(function(s){if(s.g!==g){g=s.g;h+='<div class="grp">'+g+"</div>";if(g==="Прокат и продажа"){h+='<button class="prefill-btn" data-a="prefill"><span class="prefill-ic">⚡</span><span class="prefill-txt"><b>Заполнить свои данные'+(hasProf()?'<span class="prefill-badge">готово</span>':'')+'</b><span>чтобы ускорить процесс выдачи</span></span><span class="prefill-arr">›</span></button>'}}
+ var g="";S.forEach(function(s){if(s.g!==g){g=s.g;h+='<div class="grp">'+g+"</div>";if(g==="Прокат и продажа"){h+='<button class="prefill-btn" data-a="prefill"><span class="prefill-ic">⚡</span><span class="prefill-txt"><b>Заполнить свои данные'+(hasProf()?'<span class="prefill-badge">готово</span>':'')+'</b><span>чтобы ускорить процесс выдачи</span></span><span class="prefill-arr">›</span></button>';h+='<div class="hold-note"><b>Важно про прокат:</b> работаем по факту наличия. Максимум — по вашей просьбе можем отложить свободное оборудование на <b>30–40 минут</b>.</div>'}}
  var bd=s.inc?'<div class="tags">'+s.inc.map(function(t){return'<span class="tag">'+t+"</span>"}).join("")+'</div><span class="sub-note">'+s.d+"</span>":"<p>"+s.d+"</p>";h+='<button class="glass svc'+(st.sel[s.id]?" on":"")+'" style="--a:'+s.a+'" data-a="tog" data-id="'+s.id+'"><span class="ic">'+s.i+'</span><span class="bd"><h3>'+s.n+"</h3>"+bd+'</span><span class="pr"><span class="amt">'+(s.f?"от ":"")+rub(s.p)+(s.u?" / "+s.u:"")+"</span><small>"+(s.sub?s.sub:"≈ "+s.m+" мин")+"</small></span></button>"});
- return h+'<p class="note">Окончательную стоимость мастер подтвердит при приёме. Продажа лыж, сноубордов и велосипедов: консультация в мастерской.</p>'}
+ return h+'<div class="hold-note"><b>Важно про наличие:</b> прокат — только по факту наличия, без долгой брони. Максимум по просьбе клиента отложим на <b>30–40 минут</b>.</div><p class="note">Окончательную стоимость мастер подтвердит при приёме. Продажа лыж, сноубордов и велосипедов: консультация в мастерской.</p>'}
 function v2(){var h=head(1)+'<div class="hero"><h1>Когда удобно?</h1><p>Мастерская работает '+BIZ.hours+"</p></div>"+bar()+'<div class="days">';
  for(var i=0;i<14;i++){var d=dayObj(i);h+='<button class="glass day'+(st.day===i?" on":"")+'" data-a="day" data-i="'+i+'">'+DOW[d.getDay()]+"<b>"+d.getDate()+"</b></button>"}
  h+='</div><div class="grp">'+dLabel(dayObj(st.day))+'</div><div class="slots">';
